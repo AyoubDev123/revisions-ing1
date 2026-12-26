@@ -1,0 +1,9 @@
+window.FORM=[
+  {t:'MCD → MLD → MPD', c:'#0f766e', r:[R`Cardinalité près de E : « **un** E participe min… max… fois ». Entité → table. $(x,1)$–$(x,n)$ → clé étrangère côté max 1. $(x,n)$–$(x,n)$ → table avec les deux clés + propriétés du lien. 1–1 → clé étrangère UNIQUE.`,
+    R`{{PRIMARY KEY}}, {{REFERENCES T(c)}}, {{NOT NULL}}, {{UNIQUE}}, {{CHECK (…)}}, {{DEFAULT}}, {{ON DELETE CASCADE}}. Créer d'abord les tables référencées.`]},
+  {t:'Normalisation', c:'#7c3aed', r:[R`Clé : attributs jamais à droite, puis fermeture $X^+$ = tous les attributs.`,R`**1FN** : valeurs atomiques. **2FN** : rien ne dépend d'un morceau de clé. **3FN** : rien ne dépend d'un attribut non clé. **BCNF** : toute partie gauche est une super-clé.`]},
+  {t:'Requête complète', c:'#0e7490', r:[R`{{SELECT … FROM … JOIN … ON … WHERE … GROUP BY … HAVING … ORDER BY …}}`,R`Exécution : FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. {{IS NULL}}, jamais {{= NULL}}. {{LIKE 'B%'}}, {{'_n%'}}. {{BETWEEN}} : bornes comprises.`]},
+  {t:'Traduire l\'énoncé', c:'#1d4ed8', r:[R`« pour chaque » → GROUP BY. Condition sur ligne → WHERE, sur groupe → HAVING. « y compris ceux sans » → LEFT JOIN + {{COUNT(colonne)}}.`,R`« aucun, jamais » → NOT EXISTS (ou LEFT JOIN … IS NULL). « tous les » → double NOT EXISTS ou comptage. « le meilleur de chaque » → {{= (SELECT MAX … corrélé)}}.`]},
+  {t:'Sous-requêtes', c:'#be123c', r:[R`Une valeur → {{=}}, {{>}}. Une liste → {{IN}}. Une existence → {{EXISTS}}. Une table → dans FROM, avec alias. {{NOT IN}} + NULL = résultat vide.`]},
+  {t:'Modifier, algèbre', c:'#b45309', r:[R`{{INSERT INTO t (…) VALUES (…)}} ; {{UPDATE t SET … WHERE …}} ; {{DELETE FROM t WHERE …}} ; {{BEGIN … COMMIT / ROLLBACK}}.`,R`$\sigma$ lignes, $\pi$ colonnes (sans doublon), $\bowtie$ jointure, $\cup$, $\cap$, $-$, $\div$ « tous les ».`]}
+];

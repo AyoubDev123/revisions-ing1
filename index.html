@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Révisions ING1</title>
+<meta name="description" content="Cours, exercices corrigés et quiz pour les partiels d'ING1. Marche hors ligne.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b8f5d0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icones/192.png">
+<link rel="apple-touch-icon" href="icones/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Révisions">
+<link rel="stylesheet" href="commun/polices.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="home">
+<header><h1>Révisions ING1</h1><button id="install" hidden>Installer l'appli</button></header>
+<p id="ios" class="tip" hidden>Pour l'installer sur iPhone : ouvre cette page dans Safari, touche Partager, puis « Sur l'écran d'accueil ».</p>
+<div id="top">
+<section id="qcard"><h2>Quiz</h2><p id="qinfo"></p><button data-go="quiz" class="big">Commencer</button></section>
+<section id="next"><h2>Reprendre</h2><p id="ninfo"></p><button id="resume" class="big">Ouvrir</button></section>
+</div>
+<label id="slab" for="s">Chercher une leçon ou un exercice</label>
+<input id="s" type="search" placeholder="convergence dominée, simplexe, jointure…" autocomplete="off">
+<ul id="res" hidden></ul>
+<div id="list"></div>
+<p id="foot"><span id="net"></span></p>
+</main>
+<div id="quiz" hidden>
+<div class="bar"><button data-go="accueil">← Matières</button><b>Quiz</b><span class="sp"></span><span id="qn"></span></div>
+<div id="qbody"></div>
+</div>
+<div id="view" hidden>
+<div class="bar"><button data-go="accueil">← Matières</button><b id="nm"></b><span class="sp"></span><button id="tc">Cours</button><button id="tx">Exercices</button></div>
+</div>
+<div id="maj" role="status" hidden><span>Une nouvelle version est prête.</span><button id="majb">Mettre à jour</button></div>
+<script src="donnees.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

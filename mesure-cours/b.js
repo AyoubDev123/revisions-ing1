@@ -1,0 +1,140 @@
+var LB=[
+{ id:'idee', g:4, icon:'bulb', title:'L\'idée de Lebesgue, et l\'intégrale d\'une fonction étagée', tags:[],
+  phrase:R`Riemann découpe l'axe des $x$. Lebesgue découpe l'axe des **valeurs** : « combien pèse l'ensemble où $f$ vaut 3 ? »`,
+  b:[
+    {intu:R`Tu comptes ta monnaie. **Riemann** : pièce par pièce, dans l'ordre où elles sortent de ta poche. **Lebesgue** : tu tries d'abord par valeur, puis « 5 pièces de 2 €, 3 de 1 €… », et tu fais valeur × quantité. Même total, mais trier marche même si l'ordre est chaotique.`},
+    {def:['Fonction étagée',R`Mesurable et qui ne prend qu'un nombre **fini** de valeurs réelles : $$f=\sum_{i=1}^n\alpha_i\ind_{A_i}$$ avec les $A_i\in\cA$ qui forment une partition.`]},
+    {def:['Son intégrale (positive)',R`$$\int f\,d\mu=\sum_{i=1}^n\alpha_i\,\mu(A_i)$$ valeur × poids de l'endroit où elle est prise. Convention : $0\times\infty=0$.`]},
+    {ex:['Calcul',[R`$f=2\,\ind_{[0,3[}+5\,\ind_{[3,4]}$, mesure de Lebesgue : $\int f\,d\lambda=2\times3+5\times1=11$.`,R`Même $f$ avec $\mu=\delta_0+\delta_3$ : $\mu([0,3[)=1$, $\mu([3,4])=1$, donc $\int f\,d\mu=2+5=7$.`]]},
+    {def:['La formule la plus utile',R`$$\int\ind_A\,d\mu=\mu(A)$$`]},
+    {ex:['Dirichlet, impossible pour Riemann',[R`$\int\ind_{\mathbb Q}\,d\lambda=1\times\lambda(\mathbb Q)+0\times\lambda(\mathbb Q^c)=0+0\times\infty=0$.`]]},
+    R`Propriétés, déjà à ce niveau : homogène $\int c\varphi=c\int\varphi$, additive, croissante.`,
+    {pg:R`Une fonction **en escalier** (constante sur des intervalles) est étagée, mais l'inverse est faux : $\ind_{\mathbb Q}$ est étagée sans être en escalier.`}
+  ],
+  q:[[R`$\int(3\,\ind_{\{1,2\}}+\ind_{\{5\}})\,d\mu_c$ avec la mesure de comptage ?`,R`$3\times2+1\times1=7$.`]],
+  td:'TD2, exemples 1 et 6' },
+{ id:'pos', g:4, icon:'trend', title:'Intégrale d\'une fonction positive', tags:[],
+  phrase:R`On approche $f\ge0$ **par en dessous** avec des fonctions étagées, et on prend la meilleure approximation.`,
+  b:[
+    {def:['Définition',R`Pour $f$ mesurable, $f\ge0$ : $$\int f\,d\mu=\sup\Big\{\int\varphi\,d\mu:\ \varphi\text{ étagée},\ 0\le\varphi\le f\Big\}\in[0,+\infty]$$`]},
+    {w:'etagee'},
+    {def:['En pratique',R`Il existe toujours $\varphi_n$ étagées positives avec $\varphi_n\uparrow f$, et alors $\int f\,d\mu=\lim\uparrow\int\varphi_n\,d\mu$.`]},
+    {pg:R`Pour $f\ge0$, l'intégrale **existe toujours**, éventuellement $+\infty$. « **Intégrable** » veut dire plus : $\int f\,d\mu<+\infty$.`},
+    {def:['Trois propriétés à avoir en tête',R`Croissance : $f\le g\Rightarrow\int f\le\int g$. Finitude : $\int f<\infty\Rightarrow f<\infty$ p.p. Nullité : $f\ge0$ et $\int f=0\Rightarrow f=0$ p.p.`]},
+    {demo:['Pourquoi $\\int f=0$ force $f=0$ p.p. ? (à savoir refaire)',[R`Soit $A_n=\{f\ge\frac1n\}$. Sur $A_n$, $f\ge\frac1n$, donc $\frac1n\ind_{A_n}\le f$.`,R`On intègre : $\frac1n\mu(A_n)\le\int f\,d\mu=0$, donc $\mu(A_n)=0$.`,R`$\{f>0\}=\bigcup_nA_n$, union dénombrable d'ensembles de mesure nulle : $\mu(\{f>0\})=0$.`]]},
+    R`Retiens la technique : **minorer $f$ par une étagée**, $f\ge a\,\ind_{\{f\ge a\}}$, d'où $\mu(\{f\ge a\})\le\frac1a\int f\,d\mu$ (inégalité de Markov).`,
+    {def:['Intégrale sur un ensemble',R`$$\int_Af\,d\mu=\int f\,\ind_A\,d\mu$$ Si $\mu(A)=0$, elle vaut 0. Si $A\cap B=\emptyset$ : $\int_{A\cup B}=\int_A+\int_B$.`]}
+  ],
+  q:[[R`$f\ge0$ avec $\int f\,d\mu=3$. Majore $\mu(\{f\ge6\})$.`,R`$\mu(\{f\ge6\})\le\frac36=\frac12$.`]],
+  td:'TD2, ex. 1' },
+{ id:'usu', g:4, icon:'calc', title:'Calculer vraiment : Dirac, comptage, discrète, Lebesgue', tags:[],
+  phrase:R`Une intégrale par rapport à une mesure discrète est une **somme** ; par rapport à Lebesgue, c'est l'intégrale habituelle.`,
+  b:[
+    {tbl:{txt:1,h:['Mesure','Intégrale','Traduction'],r:[['$\\delta_a$','$f(a)$','On évalue en $a$'],['Comptage sur $\\N$','$\\sum_nf(n)$','Une série'],['$\\sum_xp_x\\delta_x$','$\\sum_xp_xf(x)$','Moyenne pondérée, une espérance'],['$\\mu_1+\\mu_2$','$\\int f\\,d\\mu_1+\\int f\\,d\\mu_2$','On additionne'],['$\\lambda$ sur $[a,b]$, $f$ continue','$\\int_a^bf(x)\\,dx$','Comme d\'habitude']]}},
+    {ex:['Quatre calculs',[R`$\int x^2\,d\delta_3=9$.`,R`$\int\frac1{2^n}\,d\mu_c(n)=\sum_{n\ge0}2^{-n}=2$.`,R`$\int x\,d\big(\tfrac13\delta_0+\tfrac23\delta_6\big)=0+\tfrac23\times6=4$.`,R`$\mu=\delta_0+\lambda|_{[0,1]}$ : $\int e^x\,d\mu=e^0+\int_0^1e^x\,dx=1+(e-1)=e$.`]]},
+    {h:'La méthode en 3 étapes (la « machine standard »)'},
+    R`Pour **démontrer** une formule d'intégration (Dirac, comptage, densité, image…), on suit toujours le même plan :`,
+    {steps:[['Indicatrices',R`Vérifier pour $f=\ind_A$ : se ramener à $\mu(A)$.`],['Étagées positives','Par linéarité.'],['Mesurables positives',R`Prendre $\varphi_n\uparrow f$ étagées et passer à la limite croissante.`],['Signe quelconque',R`Écrire $f=f^+-f^-$, si $f$ est intégrable.`]]},
+    {demo:['$\\int f\\,d\\delta_a=f(a)$ avec cette méthode',[R`Indicatrice : $\int\ind_A\,d\delta_a=\delta_a(A)=\ind_A(a)$ ✓.`,R`Étagée : $\int\sum\alpha_i\ind_{A_i}\,d\delta_a=\sum\alpha_i\ind_{A_i}(a)=\varphi(a)$ ✓.`,R`Positive : $\varphi_n\uparrow f$, donc $\int f\,d\delta_a=\lim\varphi_n(a)=f(a)$ ✓.`]]},
+    {intu:R`Une série est une intégrale. Tout théorème sur les intégrales devient donc un théorème sur les séries, gratuitement.`}
+  ],
+  q:[[R`$P=\frac16\sum_{k=1}^6\delta_k$. Calcule $\int x\,dP$.`,R`$\frac{1+2+3+4+5+6}6=3{,}5$ : l'espérance du dé.`]],
+  td:'TD2, ex. 2, 3, 5 et 18' },
+{ id:'l1', g:4, icon:'check', title:'Signe quelconque : fonctions intégrables', tags:[],
+  phrase:R`On sépare le positif et le négatif. L'intégrale n'existe que si **les deux** sont finies, c'est-à-dire si $\int|f|<\infty$.`,
+  b:[
+    {def:['Parties positive et négative',R`$$f^+=\max(f,0)\ge0\qquad f^-=\max(-f,0)\ge0$$ $$f=f^+-f^-\qquad|f|=f^++f^-$$`]},
+    {def:['Intégrable',R`$f$ intégrable $\iff\int|f|\,d\mu<\infty$. Alors $\int f\,d\mu=\int f^+\,d\mu-\int f^-\,d\mu$. On note $f\in L^1(\mu)$.`]},
+    {intu:R`Pourquoi exiger $|f|$ ? Pour ne jamais tomber sur $\infty-\infty$.`},
+    {tbl:{txt:1,h:['Propriété','Énoncé'],r:[['Linéarité','$\\int(\\alpha f+\\beta g)=\\alpha\\int f+\\beta\\int g$'],['Croissance','$f\\le g$ p.p. $\\Rightarrow\\int f\\le\\int g$'],['Inégalité triangulaire','$\\left|\\int f\\right|\\le\\int|f|$'],['Domination','$|f|\\le g$ p.p. et $g$ intégrable $\\Rightarrow f$ intégrable'],['Presque partout','$f=g$ p.p. $\\Rightarrow$ mêmes intégrales']]}},
+    {steps:[['Mesurable ?','Le dire, en une ligne (continue, limite…).'],['Majorer $|f|$',R`Par une fonction connue : $\frac1{1+x^2}$, $e^{-x}$, $\frac1{x^2}$ à l'infini, ou une constante si la mesure est **finie**.`],['Conclure','« $f$ est dominée par une fonction intégrable, donc intégrable. »']]},
+    {ex:['Deux exemples',[R`$\frac{\sin x}{1+x^2}$ sur $\R$ : $\left|\cdot\right|\le\frac1{1+x^2}$, d'intégrale $\pi$ : intégrable.`,R`$g(x)=\sin x\,\ind_{\Z}(x)$ : nulle hors de $\Z$, négligeable pour $\lambda$. Donc $g=0$ p.p. et $\int g\,d\lambda=0$.`]]},
+    {pg:R`Une constante non nulle est intégrable sur $[0,1]$, pas sur $\R$. Avant de dire « bornée donc intégrable », vérifie que $\mu(\Omega)<\infty$.`}
+  ],
+  q:[[R`$f(n)=\frac{(-1)^n}{n}$ est-elle intégrable pour le comptage sur $\N^*$ ?`,R`Non : $\int|f|\,d\mu_c=\sum\frac1n=\infty$. La série converge pourtant, mais pas absolument.`],
+     [R`$f$ intégrable et $\int_Af\,d\mu=0$ pour tout $A\in\cA$. Que dire ?`,R`$f=0$ p.p. : on prend $A=\{f>0\}$ puis $A=\{f<0\}$.`]],
+  td:'TD2, ex. 7, 8 et 9' },
+{ id:'tcm', g:5, icon:'trend', title:'La convergence monotone', tags:[],
+  phrase:R`Suite **positive et croissante** : on peut toujours échanger limite et intégrale. Rien d'autre à vérifier.`,
+  b:[
+    {def:['Théorème de convergence monotone (TCM)',R`$f_n$ mesurables, $f_n\ge0$, $f_n\uparrow f$. Alors $$\lim_n\uparrow\int f_n\,d\mu=\int f\,d\mu$$ (valeur $+\infty$ autorisée)`]},
+    {intu:R`La masse ne fait que **s'ajouter**, rien ne peut s'échapper. L'aire totale à la fin est la limite des aires.`},
+    {steps:[['Mesurables et positives','Une ligne.'],['Croissante',R`Pour $x$ fixé, montrer $f_n(x)\le f_{n+1}(x)$. Méthode : signe de la différence, ou monotonie en $n$ d'une expression.`],['Limite simple',R`Calculer $f(x)=\lim f_n(x)$ à $x$ fixé.`],['Conclure','Citer le théorème, puis calculer.']]},
+    {ex:['Exemple rédigé : $\\lim\\int_0^{\\pi/2}(1-e^{-n\\cos x})\\,dx$',[R`$f_n(x)=1-e^{-n\cos x}$ est continue et positive car $\cos x\ge0$ sur $[0,\frac\pi2]$.`,R`$n\mapsto-e^{-n\cos x}$ est croissante, donc $f_n\uparrow$.`,R`Si $x<\frac\pi2$, $\cos x>0$ et $f_n(x)\to1$. En $\frac\pi2$ elle vaut 0, un point négligeable. Donc $f=1$ p.p.`,R`Par le TCM : limite $=\int_0^{\pi/2}1\,dx=\frac\pi2$.`]]},
+    {def:['Version séries : ma préférée',R`Pour $f_n\ge0$ mesurables : $$\int\sum_{n}f_n\,d\mu=\sum_n\int f_n\,d\mu$$ **sans aucune autre condition**.`]},
+    {ex:['Espérance',[R`$X=\sum_nn\,\ind_{\{X=n\}}$, donc $E(X)=\int X\,dP=\sum_nn\,P(X=n)$ : la formule du cours de proba, démontrée en une ligne.`]]},
+    {pg:R`Suite **décroissante** : le théorème est faux en général ($\ind_{[n,+\infty[}$). Il redevient vrai si $\int f_0\,d\mu<\infty$ : on applique le TCM à $f_0-f_n$.`}
+  ],
+  q:[[R`Calcule $\sum_{n\ge1}\int_0^{+\infty}n\,e^{-nx}\cdot\frac1{n^3}\,dx$ et justifie l'échange.`,R`Termes positifs, l'échange est permis. $\int_0^\infty ne^{-nx}dx=1$, donc on obtient $\sum\frac1{n^3}$.`]],
+  td:'TD2, ex. 4, 6, 10, 11 et 12' },
+{ id:'fat', g:5, icon:'alert', title:'Quand l\'échange rate, et le lemme de Fatou', tags:[],
+  phrase:R`Échanger $\lim$ et $\int$ peut être faux : de la masse peut **s'échapper**. Fatou dit que la limite ne peut qu'en **perdre**.`,
+  b:[
+    {w:'limites'},
+    {def:['Lemme de Fatou',R`$f_n\ge0$ mesurables, sans autre hypothèse : $$\int\liminf f_n\,d\mu\le\liminf\int f_n\,d\mu$$`]},
+    {intu:R`À gauche, ce qui reste à la fin. À droite, ce qu'on avait en chemin. On peut perdre de la masse, jamais en créer.`},
+    {ex:['Inégalité stricte : le pic',[R`$f_n=n\,\ind_{]0,1/n]}$ : $\int f_n=n\times\frac1n=1$ pour tout $n$.`,R`Pour $x>0$ fixé, dès que $\frac1n<x$, $f_n(x)=0$ : la limite est 0 partout. $0\le1$ ✓, et l'inégalité est stricte.`]]},
+    {tbl:{txt:1,h:['La masse s\'échappe…','Exemple'],r:[['en hauteur, dans un pic','$n\\,\\ind_{]0,1/n]}$'],['vers l\'infini','$\\ind_{[n,n+1]}$'],['en s\'aplatissant','$\\frac1n\\,\\ind_{[0,n]}$']]}},
+    R`Ces trois exemples ont $\int f_n=1$ et une limite nulle. Ce sont les **trois contre-exemples** à sortir si on te demande pourquoi une hypothèse est nécessaire.`,
+    {pg:R`Fatou demande $f_n\ge0$. Et retiens le sens : $\int$ de la limite **≤** limite des $\int$.`}
+  ],
+  q:[[R`Vérifie Fatou pour $f_n=\frac1n\ind_{[0,n]}$.`,R`$\int f_n=1$, $f_n(x)\le\frac1n\to0$ : $0\le1$ ✓.`]],
+  td:'TD2, exemples 3 et 4' },
+{ id:'tcd', g:5, icon:'target', title:'La convergence dominée', tags:[],
+  phrase:R`Si toutes les $f_n$ restent **sous un même toit intégrable** $g$, rien ne peut s'échapper : on échange.`,
+  b:[
+    {def:['Théorème de convergence dominée (TCD)',R`1) $f_n\to f$ p.p. 2) $|f_n|\le g$ p.p. pour tout $n$, avec $g$ intégrable et **indépendante de $n$**. Alors $$\lim_n\int f_n\,d\mu=\int f\,d\mu\qquad\text{et}\qquad\int|f_n-f|\,d\mu\to0$$`]},
+    {steps:[['Limite simple',R`À $x$ fixé, calculer $\lim f_n(x)$. Les cas à problème sur un ensemble négligeable ne comptent pas.`],['Trouver $g$',R`Majorer $|f_n(x)|$ par quelque chose où **$n$ a disparu**.`],['Vérifier que $g$ est intégrable',R`$\int g<\infty$, l'écrire.`],['Conclure','« Par convergence dominée… »']]},
+    {h:'La boîte à majorations'},
+    {tbl:{txt:1,h:['Tu vois','Tu majores par'],r:[['$\\sin$, $\\cos$','$1$, ou $|\\sin u|\\le|u|$ si $u\\to0$'],['$e^{-nx}$, $x\\ge0$','$e^{-x}$ (pour $n\\ge1$)'],['$\\left(1+\\frac xn\\right)^{-n}$, $x\\ge0$','$\\left(1+\\frac x2\\right)^{-2}$ (pour $n\\ge2$)'],['$x^n$ sur $[0,1]$','$1$'],['$x^n$ sur $\\R_+$','Couper en $[0,1]$ et $[1,\\infty[$']]}},
+    {ex:['Exemple rédigé : $\\lim\\int_0^{+\\infty}\\frac{n\\sin(x/n)}{x(1+x^2)}\\,dx$',[R`**Limite** : $\frac{\sin(x/n)}{x/n}\to1$, donc $f_n(x)\to\frac1{1+x^2}$.`,R`**Domination** : $|\sin u|\le|u|$ donne $|f_n(x)|\le\frac{n\cdot x/n}{x(1+x^2)}=\frac1{1+x^2}=g(x)$, sans $n$.`,R`**Intégrable** : $\int_0^\infty\frac{dx}{1+x^2}=\frac\pi2<\infty$.`,R`Par le TCD, la limite vaut $\frac\pi2$.`]]},
+    {ex:['Sur une série (exemple du cours)',[R`$\sum_{k\ge1}\frac{\sin^nk}{k^2}\cdot\frac{k}{k+1}$ est une intégrale pour le comptage. Dominée par $\frac1{k^2}$, sommable.`,R`$|\sin k|<1$ pour tout entier $k\ge1$, donc $\sin^nk\to0$ : la limite est **0**.`]]},
+    {pg:R`$g$ ne doit **pas** dépendre de $n$. Écrire « $|f_n|\le n$, intégrable sur $[0,1]$ » ne vaut rien : c'est exactement le cas du pic.`}
+  ],
+  q:[[R`$\lim\int_0^1\frac{nx}{1+n^2x^2}\,dx$ ?`,R`Limite simple 0. Avec $u=nx$, $\frac u{1+u^2}\le\frac12=g$, intégrable sur $[0,1]$. Limite **0**.`]],
+  td:'TD2, ex. 13 et 14, exemple 5' },
+{ id:'choix', g:5, icon:'route', title:'Quel théorème choisir ?', tags:[],
+  phrase:R`Trois questions, dans l'ordre : **positive et croissante ? dominée ? juste positive ?**`,
+  b:[
+    {steps:[[R`$f_n\ge0$ et croissante ?`,'**Convergence monotone.** Le plus simple, marche même si le résultat est infini.'],[R`Une somme de termes positifs ?`,'**TCM pour les séries.** Échange immédiat.'],[R`$|f_n|\le g$ intégrable, sans $n$ ?`,'**Convergence dominée.** Le plus utilisé.'],[R`Décroissante avec $\int f_0<\infty$ ?`,R`Dominée par $f_0$ : TCD.`],[R`Seulement $f_n\ge0$ ?`,'**Fatou** : une inégalité, pas une égalité.'],['Rien de tout ça ?','L\'échange est peut-être faux : calcule directement, ou cherche un contre-exemple.']]},
+    {tbl:{txt:1,h:['','Monotone','Dominée','Fatou'],r:[['Signe','$f_n\\ge0$','quelconque','$f_n\\ge0$'],['Hypothèse','croissante','$|f_n|\\le g\\in L^1$','aucune'],['Conclusion','$=$','$=$','$\\le$'],['Résultat infini','autorisé','non','autorisé']]}},
+    {ex:['Séries de signe quelconque',[R`Pour $\int\sum f_n=\sum\int f_n$ sans positivité, vérifier d'abord $\sum\int|f_n|<\infty$ (calculable grâce au TCM), puis conclure par domination.`]]},
+    {intu:R`Riemann exigeait la convergence **uniforme** sur un segment. Lebesgue demande la convergence simple (même presque partout) et un toit. C'est pour ça qu'on a fait tout ce chemin.`},
+    {h:'Ce que le correcteur attend'},
+    R`Le **nom** du théorème, **chaque hypothèse** vérifiée sur une ligne, puis le calcul. Une limite juste sans domination écrite rapporte peu.`
+  ],
+  q:[[R`$f_n(x)=\frac{e^{-x}}{1+x^n}$ sur $\R_+$. Théorème ? Limite ?`,R`Dominée par $e^{-x}$, intégrable : TCD. Limite simple $e^{-x}\ind_{[0,1[}$ p.p. : $\int_0^1e^{-x}dx=1-e^{-1}$.`]],
+  td:'TD2, ex. 10 à 15' },
+{ id:'dens', g:6, icon:'swap', title:'Densité, mesure image et transfert', tags:[],
+  phrase:R`Deux façons de fabriquer une mesure et d'intégrer contre elle : **pondérer** par une densité, ou **transporter** par une application.`,
+  b:[
+    {def:['Mesure à densité',R`$$\nu(A)=\int_Af\,d\mu\qquad\Longrightarrow\qquad\int g\,d\nu=\int g\,f\,d\mu$$ On note $\nu=f\cdot\mu$, ou « $d\nu=f\,d\mu$ ».`]},
+    {ex:['Loi exponentielle',[R`$\nu=\ind_{[0,\infty[}(x)\,e^{-x}\cdot\lambda$. $\nu(\R)=1$ : probabilité. $\int x\,d\nu=\int_0^\infty xe^{-x}dx=1$ : son espérance.`]]},
+    {def:['Théorème de transfert',R`Pour $f:\Omega\to\Omega'$ mesurable et $\varphi:\Omega'\to\R$ : $$\int_{\Omega}\varphi\circ f\,d\mu=\int_{\Omega'}\varphi\,d\mu_f$$ (si $\varphi\ge0$, ou si $\varphi\circ f$ est intégrable)`]},
+    {intu:R`En proba, avec $f=X$ et $\mu=P$ : $E(\varphi(X))=\int\varphi\,dP_X$. On calcule sur $\R$ avec la **loi**, sans jamais connaître $\Omega$. Tu l'utilises depuis le lycée.`},
+    {ex:['Un mélange',[R`$\mu=\delta_0+\ind_{\R_+}e^{-x}\cdot\lambda$ : un paquet en 0 plus une partie continue.`,R`$\int\cos x\,d\mu=\cos0+\int_0^\infty e^{-x}\cos x\,dx=1+\frac12=\frac32$.`]]},
+    {pg:R`Pour ce $\mu$, $\{0\}$ n'est **pas** négligeable : une propriété fausse en 0 n'est pas vraie $\mu$-p.p. Traite toujours l'atome à part.`},
+    {demo:['Transfert par la machine standard',[R`$\varphi=\ind_B$ : $\int\ind_B\circ f\,d\mu=\mu(f^{-1}(B))=\mu_f(B)=\int\ind_B\,d\mu_f$ ✓.`,R`Étagées par linéarité, positives par convergence monotone, intégrables avec $\varphi^+-\varphi^-$.`]]}
+  ],
+  q:[[R`$X$ uniforme sur $[0,1]$ : $E(X^2)$ par transfert ?`,R`$\int x^2\,\ind_{[0,1]}\,d\lambda=\frac13$.`]],
+  td:'TD2, ex. 15, 16 et 17' },
+{ id:'riem', g:6, icon:'scale', title:'Lebesgue contre Riemann', tags:[],
+  phrase:R`Quand Riemann marche (absolument), Lebesgue donne **la même valeur**. Lebesgue marche en plus sur des fonctions que Riemann refuse.`,
+  b:[
+    {tbl:{txt:1,h:['Situation','Riemann','Lebesgue'],r:[['Continue sur $[a,b]$','oui','oui, même valeur'],['Bornée, continue p.p. sur $[a,b]$','oui (théorème de Lebesgue)','oui, même valeur'],['$\\ind_{\\mathbb Q\\cap[0,1]}$','**non**','oui : 0'],['Généralisée, absolument convergente','oui','oui, même valeur'],['Semi-convergente : $\\frac{\\sin x}x$ sur $]0,\\infty[$','oui : $\\frac\\pi2$','**non** intégrable']]}},
+    {def:['Théorème de Lebesgue',R`$f$ bornée sur $[a,b]$ est Riemann-intégrable $\iff$ l'ensemble de ses points de discontinuité est de mesure de Lebesgue **nulle**.`]},
+    {ex:['Dirichlet',[R`$\ind_{\mathbb Q\cap[0,1]}$ est discontinue **partout** sur $[0,1]$, un ensemble de mesure 1 : pas Riemann-intégrable.`,R`Avec Lebesgue : $\lambda(\mathbb Q\cap[0,1])=0$, donc l'intégrale vaut 0.`]]},
+    {h:'Savoir si c\'est intégrable sur un intervalle non borné'},
+    {steps:[['Positive ?',R`L'intégrale de Lebesgue vaut l'intégrale généralisée, finie ou infinie. On calcule.`],['Signe variable ?',R`Étudier $\int|f|$. Convergente : intégrable, même valeur. Divergente : **pas** Lebesgue-intégrable.`]]},
+    {tbl:{h:['Riemann : rappels','$\\int_1^{+\\infty}$','$\\int_0^1$'],r:[['$\\frac1{x^\\alpha}$ intégrable si','$\\alpha>1$','$\\alpha<1$']]}},
+    {intu:R`Lebesgue est **plus fort** sur les fonctions tordues et les limites, mais **plus exigeant** à l'infini : il n'accepte pas les compensations entre plus et moins.`},
+    {note:R`Le poly appelle « fonction de Peano » l'indicatrice des rationnels de $[0,1]$. On l'appelle d'habitude **fonction de Dirichlet**, comme au début du même poly.`}
+  ],
+  q:[[R`$\frac{\cos x}{x^2}$ sur $[1,+\infty[$ : Lebesgue-intégrable ?`,R`Oui : dominée par $\frac1{x^2}$, intégrable en $+\infty$.`],
+     [R`$\frac1{\sqrt x}$ sur $]0,1]$ ?`,R`Oui : positive, $\int_0^1x^{-1/2}dx=2$.`]],
+  td:'TD2, ex. 9, exemple 6' }
+];
+var CA={id:'mesure',label:'Mesure',short:'Mesure',home:'cours-mesure',EX:LA,GROUPS:[{n:1,short:'Partie 1',title:'Ensembles et tribus',hero:'#6d28d9'},{n:2,short:'Partie 2',title:'Mesures',hero:'#0f766e'},{n:3,short:'Partie 3',title:'Fonctions mesurables',hero:'#1d4ed8'}],kicker:'Chapitre 1',title:'Le cours de mesure, depuis zéro',sub:'Pourquoi des tribus, ce qu\'est une mesure, et ce que « mesurable » veut dire. Chaque leçon commence par l\'idée, puis la définition exacte, un exemple et des questions pour vérifier.'};
+var CB={id:'integration',label:'Intégration',short:'Intégration',home:'cours-integration',EX:LB,GROUPS:[{n:4,short:'Partie 1',title:'Construire l\'intégrale',hero:'#c2410c'},{n:5,short:'Partie 2',title:'Échanger limite et intégrale',hero:'#be123c'},{n:6,short:'Partie 3',title:'Densité, transfert, Riemann',hero:'#0e7490'}],kicker:'Chapitre 2',title:'Le cours d\'intégration de Lebesgue',sub:'Construire l\'intégrale brique par brique, puis savoir quand on peut échanger une limite et une intégrale : c\'est le cœur du partiel.'};
+[LA,LB].forEach(L=>L.forEach((e,i)=>{e.num=i+1;}));
+window.CHAPTERS=[CA,CB];window.LSKEY='mesint-cours-v1';window.BRAND='Mesure et intégration · Cours';

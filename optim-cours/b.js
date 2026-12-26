@@ -1,0 +1,142 @@
+var LB=[
+{ id:'qu', g:5, icon:'grid', title:'Formes quadratiques et matrices définies positives', tags:[],
+  phrase:R`Une forme quadratique, c'est « $ax^2+bx+c$ » à plusieurs variables. Le rôle du signe de $a$ est joué par la **matrice** $A$.`,
+  b:[
+    {def:['Forme quadratique',R`$$f(x)=\tfrac12x^\top Ax+b^\top x+c\qquad(A\text{ symétrique})$$ $$\nabla f(x)=Ax+b\qquad\nabla^2f(x)=A$$`]},
+    {ex:['Trouver A et b',[R`$f=4-x_1+2x_2+x_1^2+x_1x_2+\frac32x_2^2$.`,R`Diagonale : **2 fois** le coefficient des carrés, $2$ et $3$. Hors diagonale : le coefficient de $x_1x_2$, soit $1$.`,R`$A=\begin{pmatrix}2&1\\1&3\end{pmatrix}$, $b=\begin{pmatrix}-1\\2\end{pmatrix}$, $c=4$.`]]},
+    {def:['Définie positive',R`$A\succ0$ si $x^\top Ax>0$ pour tout $x\ne0$. $A\succeq0$ si $x^\top Ax\ge0$ pour tout $x$.`]},
+    {tbl:{txt:1,h:['Test','$A\\succ0$','Quand l\'utiliser'],r:[['Valeurs propres','toutes $>0$','toujours valable ; $\\succeq0$ : toutes $\\ge0$'],['Sylvester','mineurs principaux dominants $>0$','rapide en 2 × 2 et 3 × 3'],['Définition','écrire en somme de carrés','preuves']]}},
+    R`En dimension 2 : $a_{11}>0$ et $\det A>0$.`,
+    {w:'quad'},
+    {def:['Minimum d\'une quadratique',R`Si $A\succ0$, le minimum est unique : c'est la solution de $A\hat x=-b$.`]},
+    {ex:['Suite de l\'exemple',[R`$2x_1+x_2=1$ et $x_1+3x_2=-2$ : $\hat x=(1,-1)$. $f(\hat x)=c+\frac12b^\top\hat x=4+\frac12(-3)=\frac52$.`]]},
+    {demo:['Pourquoi c\'est bien le minimum',[R`On remplace $b=-A\hat x$ dans $f(x)-f(\hat x)$.`,R`Tout se regroupe en $f(x)-f(\hat x)=\frac12(x-\hat x)^\top A(x-\hat x)$.`,R`$A\succ0$ : c'est $\ge0$, nul seulement si $x=\hat x$.`]]},
+    {pg:R`Sylvester avec « $\ge0$ » ne prouve **pas** $A\succeq0$. Pour le cas semi-défini, passe par les valeurs propres.`}
+  ],
+  q:[[R`$A=\begin{pmatrix}2&1&0\\1&2&0\\0&0&1\end{pmatrix}$ est-elle définie positive ?`,R`Mineurs : $2>0$, $4-1=3>0$, $3\times1=3>0$. Oui.`]],
+  td:'non linéaire, ex. 1, 3, 4 et 9' },
+{ id:'cv', g:5, icon:'trend', title:'Ensembles convexes, fonctions convexes', tags:[],
+  phrase:R`Ensemble convexe : le segment entre deux points **reste dedans**. Fonction convexe : la corde est **au-dessus** de la courbe.`,
+  b:[
+    {def:['Ensemble convexe',R`$\forall x,y\in K,\ \forall\lambda\in[0,1]$ : $\lambda x+(1-\lambda)y\in K$.`]},
+    R`Une **intersection** de convexes est convexe. Une réunion, en général non : $[1,2]\cup[3,5]$. Les demi-espaces sont convexes, donc le domaine de tout programme linéaire l'est.`,
+    {def:['Fonction convexe',R`$$f(\alpha x+(1-\alpha)y)\le\alpha f(x)+(1-\alpha)f(y)$$ Strictement convexe : inégalité stricte pour $x\ne y$, $\alpha\in\,]0,1[$. Concave : $-f$ convexe.`]},
+    {w:'corde'},
+    {intu:R`Pourquoi on y tient : pour une fonction convexe, **un minimum local est un minimum global**. Une cuvette n'a pas de faux fond.`},
+    {tbl:{txt:1,h:['Opération','Reste convexe ?'],r:[['$\\alpha f+\\beta g$ avec $\\alpha,\\beta\\ge0$','Oui'],['$\\max(f,g)$','Oui'],['$g\\circ f$, $f$ convexe, $g$ convexe **croissante**','Oui'],['$f$ convexe composée avec une fonction affine','Oui'],['Produit $f\\cdot g$, différence $f-g$','Pas en général']]}},
+    {steps:[['Montrer qu\'un ensemble est convexe',R`« Soient $x,y\in K$ et $\lambda\in[0,1]$. Posons $z=\lambda x+(1-\lambda)y$ », puis vérifier que $z\in K$.`],['Montrer qu\'une fonction l\'est','Hessienne en général ; sinon opérations ci-dessus ; sinon définition.']]}
+  ],
+  q:[[R`$K=\{x:\ a^\top x=b\}$ est-il convexe ?`,R`Oui : $a^\top(\lambda x+(1-\lambda)y)=\lambda b+(1-\lambda)b=b$.`]],
+  td:'non linéaire, ex. 5 à 7 et 11' },
+{ id:'he', g:5, icon:'pencil', title:'Gradient, hessienne et test de convexité', tags:[],
+  phrase:R`Le gradient indique la **montée**, la hessienne la **courbure**. Hessienne $\succeq0$ partout $\iff$ fonction convexe.`,
+  b:[
+    {def:['Les deux objets',R`$$\nabla f=\Big(\frac{\partial f}{\partial x_1},\dots,\frac{\partial f}{\partial x_n}\Big)^\top\qquad\nabla^2f=\Big(\frac{\partial^2f}{\partial x_i\partial x_j}\Big)_{ij}\ \text{symétrique}$$`]},
+    {ex:['Calcul',[R`$f=x^2+3xy-2z^3$ : $\nabla f=(2x+3y,\ 3x,\ -6z^2)^\top$.`,R`$\nabla^2f=\begin{pmatrix}2&3&0\\3&0&0\\0&0&-12z\end{pmatrix}$ : on dérive chaque composante du gradient par $x$, $y$, $z$.`]]},
+    {def:['Convexité au 1er ordre',R`$f$ convexe $\iff f(y)\ge f(x)+\nabla f(x)^\top(y-x)$ pour tous $x,y$ : la courbe est **au-dessus de ses tangentes**.`]},
+    {def:['Convexité au 2nd ordre',R`$f$ de classe $C^2$ : $f$ convexe $\iff\nabla^2f(x)\succeq0$ pour tout $x$. Et $\nabla^2f\succ0$ partout $\Rightarrow$ strictement convexe.`]},
+    {note:R`La diapo 61 écrit « strictement convexe **si et seulement si** $\nabla^2f\succ0$ ». Le sens retour est faux : $x^4$ est strictement convexe alors que $f''(0)=0$. L'équivalence est vraie pour les **formes quadratiques**.`},
+    {steps:[['Calculer la hessienne','Vérifier qu\'elle est symétrique : c\'est un contrôle gratuit.'],['Constante ?','Forme quadratique : tester une seule matrice.'],['Dépend de x ?','Étudier son signe pour tout x du domaine, ou préciser où elle est positive.']]},
+    {ex:['Dépendance en x',[R`$f=50x_1^2-x_2^3$ : $\nabla^2f=\begin{pmatrix}100&0\\0&-6x_2\end{pmatrix}$, définie positive si et seulement si $x_2<0$. $f$ n'est donc pas convexe sur $\R^2$.`]]}
+  ],
+  q:[[R`$f(x,y)=e^{x+y}$ : convexe ? strictement ?`,R`$\nabla^2f=e^{x+y}\begin{pmatrix}1&1\\1&1\end{pmatrix}$, valeurs propres $0$ et $2e^{x+y}$ : convexe. Pas strictement : constante le long de $x+y=$ cste.`]],
+  td:'non linéaire, ex. 1 à 4' },
+{ id:'ex', g:6, icon:'check', title:'Existence et unicité d\'un minimum', tags:[],
+  phrase:R`**Existe** : domaine compact, ou fonction coercive. **Unique** : fonction strictement convexe.`,
+  b:[
+    {def:['Existence, cas compact',R`$K$ fermé et borné (non vide), $f$ continue : $f$ atteint son minimum **et** son maximum sur $K$.`]},
+    {def:['Existence, cas coercif',R`$f$ continue sur $\R^n$ et $\displaystyle\lim_{\|x\|\to\infty}f(x)=+\infty$ : $f$ atteint son minimum. (Idem sur un fermé non vide.)`]},
+    {intu:R`Coercive : loin, ça monte dans **toutes** les directions. Le minimum ne peut donc pas s'enfuir à l'infini, on le cherche dans une grande boule, qui est compacte.`},
+    {def:['Unicité',R`$f$ strictement convexe sur $K$ convexe : **au plus un** minimum.`]},
+    {demo:['Unicité (courte, à savoir)',[R`Supposons deux minima $\hat x\ne\hat y$, de même valeur $m$.`,R`Le milieu $u$ est dans $K$ (convexe) et $f(u)<\frac12m+\frac12m=m$ : contradiction.`]]},
+    {tbl:{txt:1,h:['Fonction','Existe ?','Unique ?'],r:[['$e^x$ sur $\\R$','Non','(strictement convexe, sans minimum)'],['$(x^2-1)^2$','Oui (coercive)','Non : $\\pm1$'],['$x^2+y^2$','Oui','Oui'],['$(x+y)^2$','Oui','Non : toute une droite']]}},
+    {pg:R`Strictement convexe donne l'unicité, **pas** l'existence : $e^x$. Ce sont deux questions séparées sur la copie.`},
+    {ex:['Montrer la coercivité',[R`$f(x,y)=x^2+xy+y^2$ : comme $|xy|\le\frac{x^2+y^2}2$, on a $f\ge\frac12\|(x,y)\|^2\to+\infty$.`]]}
+  ],
+  q:[[R`$f(x,y)=x^2$ est-elle coercive sur $\R^2$ ?`,R`Non : sur $(0,y)$ avec $y\to\infty$, $f=0$. Il faut que ça monte dans toutes les directions.`]],
+  td:'non linéaire, ex. 11 et 13' },
+{ id:'sc', g:6, icon:'flag', title:'Sans contrainte : points critiques', tags:[],
+  phrase:R`On résout $\nabla f=0$, puis on regarde la **hessienne** en chaque point trouvé.`,
+  b:[
+    {def:['Condition nécessaire',R`Si $\hat x$ est un minimum (local) et $f$ différentiable, alors $\nabla f(\hat x)=0$. L'inverse est faux.`]},
+    {def:['Cas convexe : tout est simple',R`$f$ convexe : $\nabla f(\hat x)=0\iff\hat x$ est un minimum **global**.`]},
+    {tbl:{txt:1,h:['Hessienne au point critique','Nature','En 2D'],r:[['Définie positive','Minimum local','$\\det>0$, $\\partial^2_{xx}f>0$'],['Définie négative','Maximum local','$\\det>0$, $\\partial^2_{xx}f<0$'],['Un $\\lambda>0$ et un $\\lambda<0$','Point selle','$\\det<0$'],['Semi-définie (un $\\lambda=0$)','**On ne sait pas**','$\\det=0$']]}},
+    {steps:[['Gradient','Le calculer et le poser égal à 0.'],['Résoudre','Trouver **tous** les points critiques. Factoriser, et ne jamais diviser par une variable sans traiter le cas où elle est nulle.'],['Convexe ?','Si oui : minimum global, fini.'],['Sinon, hessienne en chaque point','Conclure avec le tableau : « local » seulement.'],['Global ?',R`Étudier les limites : si $f$ tend vers $-\infty$ quelque part, pas de minimum global.`]]},
+    {ex:['Exemple du cours : $f=x^3+3x^2y-15x-12y$',[R`$\partial_y f=3x^2-12=0$ donne $x=\pm2$. $\partial_xf=3x^2+6xy-15=0$ donne $(2,\frac14)$ et $(-2,-\frac14)$.`,R`$\nabla^2f=\begin{pmatrix}6x+6y&6x\\6x&0\end{pmatrix}$, $\det=-36x^2=-144<0$ : deux points **selles**.`]]},
+    {ex:['Quand det = 0 : revenir à f',[R`$f=-x^4-y^4$ en $(0,0)$ : hessienne nulle. Mais $f\le0=f(0,0)$ : maximum global.`,R`$f=x^3$ en 0 : hessienne nulle aussi, et ce n'est ni un min ni un max.`]]}
+  ],
+  q:[[R`$f=x^2+xy+y^2$ : nature du point critique ?`,R`$2x+y=0$ et $x+2y=0$ : $(0,0)$. $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\succ0$ : minimum global unique.`]],
+  td:'non linéaire, ex. 8 à 12 et 21' },
+{ id:'la', g:7, icon:'link', title:'Contraintes d\'égalité : l\'idée de Lagrange', tags:[],
+  phrase:R`Au minimum sur la contrainte, le gradient de $f$ est **aligné** avec celui de la contrainte.`,
+  b:[
+    {w:'lagrange'},
+    {intu:R`Tu marches sur un chemin tracé sur une montagne. Au point le plus bas du chemin, la pente **le long du chemin** est nulle : toute la pente est perpendiculaire au chemin. Et la direction perpendiculaire au chemin, c'est $\nabla h$.`},
+    {def:['Contraintes linéaires $Ax=b$',R`Si $\hat x$ minimise $f$ sous $Ax=b$, il existe $\lambda$ tel que $$\nabla f(\hat x)+A^\top\lambda=0$$ unique si $A$ est de rang plein. Directions admissibles : $\ker A$.`]},
+    {demo:['Pourquoi ?',[R`On peut avancer selon $d$ si $A(\hat x+td)=b$, donc si $Ad=0$.`,R`Le long de $d$, $f$ est minimale en $t=0$ : $\nabla f(\hat x)^\top d=0$ pour tout $d\in\ker A$.`,R`Donc $\nabla f(\hat x)\in(\ker A)^\perp=\text{Im}(A^\top)$.`]]},
+    {def:['Théorème de Lagrange (cas général)',R`$L(x,\lambda)=f(x)+\sum_i\lambda_ih_i(x)$. Si $\hat x$ est une solution **régulière** : $$\nabla_xL(\hat x,\lambda)=0\quad\text{et}\quad h(\hat x)=0$$`]},
+    {ex:['À la main : min $x^2+y^2$ avec $x+2y=5$',[R`$L=x^2+y^2+\lambda(x+2y-5)$ : $2x+\lambda=0$, $2y+2\lambda=0$.`,R`$x=-\frac\lambda2$, $y=-\lambda$. Contrainte : $-\frac\lambda2-2\lambda=5$, $\lambda=-2$, donc $(1,2)$, valeur 5.`]]},
+    {intu:R`Deux méthodes possibles : la **substitution** ($x=5-2y$, une variable en moins) quand la contrainte se résout facilement, Lagrange sinon.`},
+    {pg:R`$\lambda$ peut être de **n'importe quel signe** pour une égalité. C'est seulement pour les inégalités que $\lambda\ge0$.`}
+  ],
+  q:[[R`$\max xy$ avec $x+y=10$ ?`,R`$y+\lambda=0$, $x+\lambda=0$ : $x=y=5$, valeur 25.`]],
+  td:'non linéaire, ex. 14, 16 et 17' },
+{ id:'so', g:7, icon:'compass', title:'Point régulier, plan tangent, second ordre', tags:[],
+  phrase:R`Lagrange donne des **candidats**. Le second ordre, testé seulement dans le plan tangent, dit si c'est un min ou un max.`,
+  b:[
+    {def:['Point régulier',R`$h(\hat x)=0$ et les gradients $\nabla h_i(\hat x)$ sont **linéairement indépendants**. (Une seule contrainte : $\nabla h\ne0$.)`]},
+    {def:['Plan tangent',R`En un point régulier : $T(\hat x)=\{y:\ \nabla h_i(\hat x)^\top y=0\ \ \forall i\}$. Ce sont les directions où on peut bouger en restant (au premier ordre) sur la contrainte.`]},
+    {def:['Condition suffisante du 2nd ordre',R`Avec $\nabla_xL=0$, $h=0$ : si $y^\top\nabla^2_{xx}L\,y>0$ pour tout $y\in T(\hat x)\setminus\{0\}$, **minimum local**. Si $<0$ : maximum local.`]},
+    {h:'Exemple complet du cours'},
+    R`$\min x_3$ avec $x_1^2+x_2^2=2$ et $x_1+x_2+x_3=0$.`,
+    {steps:[['Lagrangien',R`$L=x_3+\lambda_1(x_1^2+x_2^2-2)+\lambda_2(x_1+x_2+x_3)$.`],['Gradient nul',R`$1+\lambda_2=0$, donc $\lambda_2=-1$. Puis $2\lambda_1x_1=1$ et $2\lambda_1x_2=1$ : $x_1=x_2=\frac1{2\lambda_1}$.`],['Contraintes',R`$\frac2{4\lambda_1^2}=2$, donc $\lambda_1=\pm\frac12$, et $x_3=-x_1-x_2$.`],['Deux candidats',R`$\lambda_1=\frac12$ : $(1,1,-2)$. $\lambda_1=-\frac12$ : $(-1,-1,2)$.`],['Second ordre',R`$\nabla^2_{xx}L=\text{diag}(2\lambda_1,2\lambda_1,0)$ et $T=\text{Vect}(1,-1,0)$ : $y^\top\nabla^2Ly=4\lambda_1t^2$.`],['Conclusion',R`$(1,1,-2)$ : minimum, $x_3=-2$. $(-1,-1,2)$ : maximum, $x_3=2$.`]]},
+    {note:R`La diapo 80 a des signes mélangés : elle associe $\lambda_1=\frac12$ à $(-1,-1,2)$ et écrit $\hat x_2=(-1,1,-2)$, qui ne vérifie même pas $x_1+x_2+x_3=0$. Les bons couples sont ceux ci-dessus. Les conclusions (max, puis min) restent justes.`},
+    {intu:R`Pour passer de « local » à « global » : la contrainte est un ensemble **compact**, donc un min et un max globaux existent, et ils sont parmi les candidats. On compare les valeurs.`},
+    {pg:R`On teste la hessienne **du lagrangien**, pas celle de $f$, et **seulement** sur $T$, pas sur tout $\R^n$.`}
+  ],
+  q:[[R`Plan tangent en $(1,-1,0)$ pour ces deux contraintes ?`,R`$2a-2b=0$ et $a+b+c=0$ : $\text{Vect}(1,1,-2)$.`]],
+  td:'non linéaire, ex. 15 à 18' },
+{ id:'ki', g:8, icon:'scale', title:'Contraintes d\'inégalité : l\'idée de KKT', tags:[],
+  phrase:R`Une contrainte $g\le0$ est soit **inactive** ($\lambda=0$, on l'oublie), soit **saturée** ($g=0$, elle pousse avec $\lambda\ge0$).`,
+  b:[
+    {w:'kkt'},
+    {def:['Contraintes saturées',R`$I(\hat x)=\{i:\ g_i(\hat x)=0\}$ : les murs qu'on touche. **Régulier** : les $\nabla g_i(\hat x)$ pour $i\in I(\hat x)$ sont linéairement indépendants.`]},
+    {def:['Cône tangent',R`En un point régulier : $C(\hat x)=\{y:\ \nabla g_i(\hat x)^\top y\le0\ \ \forall i\in I(\hat x)\}$. Les directions qui ne traversent pas un mur.`]},
+    {ex:['Exemple du cours : $g_1=x_3^2-1-x_1$, $g_2=x_4-2-4x_2$',[R`En $(0,0,1,0)$ : $g_1=0$, $g_2=-2$, donc $I=\{1\}$. $\nabla g_1=(-1,0,2,0)\ne0$ : régulier. Cône : $a\ge2c$.`,R`En $(0,0,1,2)$ : $g_1=g_2=0$, $I=\{1,2\}$. $\nabla g_2=(0,-4,0,1)$, non colinéaire à $\nabla g_1$ : régulier. Cône : $a\ge2c$ et $d\le4b$.`]]},
+    {def:['Conditions de Karush-Kuhn-Tucker',R`Pour $\min f$ avec $g_i\le0$, en une solution régulière : $$\nabla f(\hat x)+\sum_i\lambda_i\nabla g_i(\hat x)=0,\quad\lambda_i\ge0,\quad\lambda_i\,g_i(\hat x)=0,\quad g_i(\hat x)\le0$$`]},
+    {intu:R`$\lambda_ig_i=0$ : au moins l'un des deux est nul. C'est la même idée que la complémentarité en dualité : « s'il reste de la ressource, son prix est nul ».`},
+    {pg:R`Le signe $\lambda\ge0$ dépend de l'écriture : **min** de $f$ avec $g\le0$ et $L=f+\sum\lambda_ig_i$. Pour un max, minimise $-f$. Pour $g\ge0$, écris $-g\le0$.`}
+  ],
+  q:[[R`$\min x^2$ avec $x\ge3$. Solution et $\lambda$ ?`,R`$g=3-x\le0$. $2x-\lambda=0$, saturée : $x=3$, $\lambda=6\ge0$ ✓.`]],
+  td:'non linéaire, ex. 19 et 20' },
+{ id:'kk', g:8, icon:'route', title:'Résoudre un problème avec KKT', tags:[],
+  phrase:R`On fait des **cas** : pour chaque contrainte, $\lambda_i=0$ ou $g_i=0$. On garde les cas cohérents, puis on conclut par convexité.`,
+  b:[
+    {steps:[['Mettre en forme',R`$\min f$, toutes les contraintes en $g_i\le0$.`],['Écrire le système KKT','Les 4 lignes, sans calculer.'],['Énumérer les cas',R`$m$ contraintes : $2^m$ cas « $\lambda_i=0$ ou $g_i=0$ ».`],['Résoudre et trier',R`Rejeter si $\lambda_i<0$ ou si une contrainte est violée.`],['Conclure',R`$f$ et $g_i$ convexes : minimum **global**. Sinon, second ordre : minimum local.`]]},
+    {h:'Exemple du cours, en entier'},
+    R`$\min4x_1^2-2x_1+4x_2^2+x_3^2-\frac{x_4}4$ avec $x_3^2-1-x_1\le0$ et $x_4-2-4x_2\le0$.`,
+    {ex:['Système',[R`$8x_1-2-\lambda_1=0$, $8x_2-4\lambda_2=0$, $2x_3+2\lambda_1x_3=0$, $-\frac14+\lambda_2=0$.`,R`Dernière ligne : $\lambda_2=\frac14>0$, donc $g_2$ est **saturée**. $x_2=\frac18$ et $x_4=2+4\cdot\frac18=\frac52$.`,R`$2x_3(1+\lambda_1)=0$ avec $\lambda_1\ge0$ : $x_3=0$.`,R`Cas $\lambda_1=0$ : $x_1=\frac14$, $g_1=-\frac54\le0$ ✓.`,R`Cas $g_1=0$ : $x_1=-1$, $\lambda_1=-10<0$ ✗, rejeté.`,R`Seul point : $\hat x=(\frac14,\frac18,0,\frac52)$, $\lambda=(0,\frac14)$.`]]},
+    {def:['Conclure par convexité',R`$f$ est une somme de fonctions convexes, $g_1$ est convexe, $g_2$ est affine : KKT est **suffisant**. $\hat x$ est un minimum **global**.`]},
+    {def:['Sinon : second ordre',R`$y^\top\nabla^2_{xx}L\,y>0$ pour tout $y\ne0$ dans $T^+(\hat x)$, le plan tangent aux contraintes saturées avec $\lambda_i>0$ : minimum **local**.`]},
+    R`Vérification sur l'exemple : $\nabla^2L=\text{diag}(8,8,2,0)$ et $T^+=\{d=4b\}$. $y^\top\nabla^2Ly=8a^2+8b^2+2c^2$, nul seulement si $a=b=c=0$, donc $d=0$ : strictement positif ✓.`,
+    {pg:R`La ligne « $g_2$ saturée parce que $\lambda_2>0$ » fait gagner la moitié des cas. Cherche d'abord un $\lambda_i$ que l'on peut calculer directement.`},
+    {intu:R`Avec une égalité **et** une inégalité : même système, $\lambda$ libre pour l'égalité, $\ge0$ pour l'inégalité.`}
+  ],
+  q:[[R`$\min(x-2)^2+y^2$ avec $x+y\le1$ ?`,R`Saturée : $2(x-2)+\lambda=0$, $2y+\lambda=0$, $x+y=1$ : $x=\frac32$, $y=-\frac12$, $\lambda=1\ge0$ ✓. Convexe : minimum global.`]],
+  td:'non linéaire, ex. 19, 20 et 22' },
+{ id:'qm', g:8, icon:'target', title:'Quelle méthode pour quel problème ?', tags:[],
+  phrase:R`Regarde l'objectif, puis les contraintes. Le tableau te donne l'outil.`,
+  b:[
+    {tbl:{txt:1,h:['Problème','Outil','Conclusion'],r:[['Linéaire, 2 variables','Graphique','Sommet'],['Linéaire, $b\\ge0$','Simplexe','Ligne $f\\le0$'],['Linéaire, un $b_i<0$','Deux phases, ou le dual','$\\delta=0$ ?'],['Linéaire en entiers','Gomory, branch and bound','Solution entière'],['Quadratique, $A\\succ0$','$A\\hat x=-b$','Min global unique'],['Sans contrainte','$\\nabla f=0$ + hessienne','Local, ou global si convexe'],['Égalités','Lagrange, substitution','2nd ordre sur $T$, ou compact'],['Inégalités','KKT','Convexité, ou 2nd ordre sur $T^+$']]}},
+    {h:'Le jour J'},
+    R`Examen de 2 h sur papier, **deux feuilles A4 recto-verso** et calculatrice non programmable autorisées, d'après la première diapo. Ce qu'il faut absolument mettre sur tes feuilles :`,
+    {steps:[['Un simplexe complet','Avec les ratios écrits et la lecture finale (valeur = opposé du SM).'],['Une phase I → phase II',R`Surtout la réécriture de l'objectif.`],['Une coupe de Gomory',R`Avec un exemple de $\{-\frac17\}=\frac67$.`],['Le passage primal → dual','Et les deux règles de complémentarité.'],['Le système KKT','Avec la convention min, ≤ 0, λ ≥ 0.'],['Le tableau « nature du point critique »','Une ligne par signe de hessienne.']]},
+    {intu:R`Pour chaque exercice, garde 2 minutes pour **vérifier** : contraintes respectées, valeur recalculée, primal = dual, $\lambda\ge0$. C'est rentable, ces calculs ont beaucoup d'étapes.`}
+  ],
+  q:[[R`$\min x+y$ avec $x^2+y^2\le2$ : outil, et conclusion ?`,R`KKT, une inégalité. $1+2\lambda x=0$, $1+2\lambda y=0$ : saturée, $(-1,-1)$, $\lambda=\frac12$. $f$ affine et $g$ convexe : minimum global $-2$.`]],
+  td:'non linéaire, ex. 21 et 22, linéaire, ex. 20' }
+];
+var CA={id:'lineaire',label:'Linéaire',short:'Linéaire',home:'cours-lineaire',EX:LA,GROUPS:[{n:1,short:'Partie 1',title:'Modéliser et dessiner',hero:'#0f766e'},{n:2,short:'Partie 2',title:'Le simplexe',hero:'#1d4ed8'},{n:3,short:'Partie 3',title:'La dualité',hero:'#c2410c'},{n:4,short:'Partie 4',title:'Les nombres entiers',hero:'#0e7490'}],kicker:'Partie I',title:'Le cours d\'optimisation linéaire',sub:'Du dessin au simplexe, puis la dualité et les nombres entiers. Dans la leçon 3, tu pivotes toi-même et tu vois le point changer de sommet.'};
+var CB={id:'non-lineaire',label:'Non linéaire',short:'Non linéaire',home:'cours-non-lineaire',EX:LB,GROUPS:[{n:5,short:'Partie 1',title:'Convexité',hero:'#6d28d9'},{n:6,short:'Partie 2',title:'Sans contrainte',hero:'#be185d'},{n:7,short:'Partie 3',title:'Contraintes d\'égalité',hero:'#4338ca'},{n:8,short:'Partie 4',title:'Contraintes d\'inégalité',hero:'#be123c'}],kicker:'Partie II',title:'Le cours d\'optimisation non linéaire',sub:'Convexité, points critiques, Lagrange et KKT. Chaque théorème arrive avec son image, sa méthode et l\'exemple du cours refait en entier.'};
+[LA,LB].forEach(L=>L.forEach((e,i)=>{e.num=i+1;}));
+window.CHAPTERS=[CA,CB];window.LSKEY='optim-cours-v1';window.BRAND='Optimisation · Cours';

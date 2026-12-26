@@ -1,0 +1,145 @@
+var SM='\\text{SM}';
+var LA=[
+{ id:'pl', g:1, icon:'target', title:'Un programme linéaire, et comment le modéliser', tags:[],
+  phrase:R`Maximiser une quantité **linéaire** sous des contraintes **linéaires**, avec des variables positives.`,
+  b:[
+    {def:['Forme de base du cours',R`$$\max\ c^\top x\qquad\text{avec}\qquad Ax\le b,\quad x\ge0$$ $x$ : ce qu'on décide. $c$ : ce que rapporte chaque unité. $A$, $b$ : ce que ça consomme et ce qu'on a.`]},
+    {steps:[['Les variables',R`« Soit $x_1$ le nombre de… » avec l'**unité**. C'est la phrase qu'on oublie et qui coûte des points.`],['L\'objectif',R`$\max$ (profit) ou $\min$ (coût). Un min se transforme : $\min f=-\max(-f)$.`],['Les contraintes','Une par ressource : consommation totale ≤ disponible.'],['Les signes',R`$x_i\ge0$, et $x_i\in\N$ si on ne peut pas couper.`]]},
+    {ex:['L\'atelier du cours',[R`Le produit A rapporte 30 €, demande 2 h de machine et 3 h de main d'œuvre. Le produit B : 50 €, 4 h et 2 h. On a 100 h de machine et 80 h de main d'œuvre.`,R`$\max30x_1+50x_2$ avec $2x_1+4x_2\le100$, $3x_1+2x_2\le80$, $x_1,x_2\ge0$.`,R`Solution : $x_1=15$, $x_2=17{,}5$, profit **1 325 €**.`]]},
+    {def:['Forme standard et variables d\'écart',R`Le simplexe veut des **égalités**. On ajoute à chaque « ≤ » une variable d'écart $y_i\ge0$, **ce qui reste** de la ressource : $$2x_1+4x_2+y_1=100$$`]},
+    {pg:R`Une contrainte « ≥ » se multiplie par $-1$ : $x_1+x_2\ge2$ devient $-x_1-x_2\le-2$. Le second membre négatif annonce la méthode des **deux phases**.`}
+  ],
+  q:[[R`Un fleuriste vend un bouquet à 12 € (4 roses, 2 lys) et un à 15 € (3 roses, 5 lys). Il a 50 roses et 40 lys. Modélise.`,R`$x_1,x_2$ : nombres de bouquets. $\max12x_1+15x_2$, $4x_1+3x_2\le50$, $2x_1+5x_2\le40$, $x_1,x_2\ge0$ (entiers en toute rigueur).`]],
+  td:'linéaire, ex. 7, 14 et 15' },
+{ id:'geo', g:1, icon:'compass', title:'La méthode géométrique (2 variables)', tags:[],
+  phrase:R`On dessine le domaine, on fait glisser la **droite de niveau** de l'objectif jusqu'au dernier contact : c'est un **sommet**.`,
+  b:[
+    {intu:R`Chaque contrainte coupe le plan en deux et garde un côté. Ce qui reste est un polygone. L'objectif est constant sur des droites parallèles : on les pousse le plus loin possible.`},
+    {w:'geo'},
+    {steps:[['Tracer chaque droite',R`$x_1+x_2=4$ passe par $(4,0)$ et $(0,4)$ : deux points suffisent.`],['Choisir le bon côté',R`Tester $(0,0)$ : si l'inégalité est vraie, on garde son côté.`],['Trouver les sommets','Résoudre le système des deux droites qui se coupent.'],['Conclure','Évaluer l\'objectif en chaque sommet, garder le meilleur.']]},
+    {def:['Pourquoi un sommet ?',R`Si le domaine a un sommet et que l'optimum existe, il est atteint en **au moins un sommet**. C'est tout le principe du simplexe : ne regarder que les sommets.`]},
+    {tbl:{txt:1,h:['Cas possible','Ce qu\'on voit'],r:[['Optimum unique','Un seul sommet touché'],['Infinité d\'optima','Droite de niveau parallèle à un côté'],['Non borné','On peut pousser la droite à l\'infini'],['Infaisable','Domaine vide']]}},
+    {pg:R`Domaine non borné ne veut pas dire « pas de solution » : le **min** peut exister alors que le max n'existe pas.`}
+  ],
+  q:[[R`Domaine $x_1+x_2\le4$, $x\ge0$. Objectif $\max3x_1+3x_2$. Solutions ?`,R`Tout le segment de $(4,0)$ à $(0,4)$, valeur 12 : l'objectif est parallèle à la contrainte.`]],
+  td:'linéaire, ex. 1 à 3' },
+{ id:'simp', g:2, icon:'route', title:'Le simplexe : l\'idée', tags:[],
+  phrase:R`On part d'un sommet, on passe à un sommet **voisin** meilleur, on s'arrête quand aucun voisin n'améliore.`,
+  b:[
+    {w:'simplexe'},
+    {sym:[['base','les variables non nulles, affichées à gauche : on lit leur valeur dans la colonne SM'],['hors base','les variables égales à 0'],['ligne $f$','ce que rapporte une unité de plus de chaque variable hors base'],['SM','second membre']]},
+    {intu:R`Lire la ligne $f$, c'est lire des **promesses de gain**. Coefficient $+1$ sous $x_1$ : augmenter $x_1$ de 1 rapporte 1. Quand il n'y a plus de promesse positive, on ne peut plus gagner.`},
+    {intu:R`Le **ratio**, c'est jusqu'où on peut augmenter la variable entrante avant d'épuiser une ressource. On s'arrête à la première épuisée, donc au plus petit ratio.`},
+    {def:['Un pivot = un changement de base',R`Une variable **entre** (elle devient non nulle), une autre **sort** (elle tombe à 0). Géométriquement : on glisse le long d'une arête vers le sommet voisin.`]}
+  ],
+  q:[[R`En $(0,0)$, quelles variables sont en base ?`,R`Les variables d'écart : $y_i=b_i$. Rien n'est produit, il reste toutes les ressources.`]],
+  td:'linéaire, ex. 4' },
+{ id:'tab', g:2, icon:'table', title:'La méthode des tableaux, pas à pas', tags:[],
+  phrase:R`Entrante : plus grand coefficient **positif** de la ligne $f$. Sortante : plus **petit ratio** positif. Pivot. On recommence.`,
+  b:[
+    {steps:[['Remplir',R`Ligne $f$ : les coefficients de l'objectif, 0 pour les écarts. Lignes suivantes : $A$, l'identité, puis $b$.`],['Variable entrante',R`Colonne du plus grand coefficient $>0$ de la ligne $f$.`],['Variable sortante',R`Ratios $\frac{\text{SM}}{a}$ **seulement si $a>0$**. Le plus petit gagne.`],['Pivoter',R`Diviser la ligne du pivot par le pivot. Puis $L_i\leftarrow L_i-\alpha L_{\text{pivot}}$ partout ailleurs, **ligne $f$ comprise**.`],['Recommencer',R`Stop quand la ligne $f$ n'a plus aucun coefficient $>0$.`]]},
+    {h:'Exemple du cours : max x₁ + ½x₂'},
+    R`avec $x_1+x_2\le4$, $-3x_1+x_2\le3$, $x_1-\frac12x_2\le1$.`,
+    ...TB['4a'].map(s=>s.replace('\\begin{array}','\\def\\arraystretch{1.35}\\begin{array}')),
+    {def:['Lire le résultat',R`$x_1=2$, $x_2=2$, $y_2=7$ (il reste 7 de la 2ᵉ ressource), $y_1=y_3=0$ (épuisées). Valeur optimale : l'**opposé** du SM de la ligne $f$, donc $3$.`]},
+    {pg:R`Les trois erreurs classiques : prendre un ratio avec un $a$ négatif ou nul ; oublier de transformer la ligne $f$ ; répondre $-3$ au lieu de $3$.`},
+    {intu:R`Contrôle gratuit : réinjecte la solution dans les contraintes **et** dans l'objectif. Ici $2+\frac12\cdot2=3$ ✓.`},
+    {h:'Vérifier avec R'},
+    {code:`library(boot)
+z <- c(1, 1/2)
+A <- matrix(c(1, 1, -3, 1, 1, -1/2), nrow = 3, byrow = TRUE)
+b <- c(4, 3, 1)
+simplex(z, A, b, maxi = TRUE)`,lang:'R'}
+  ],
+  q:[[R`Colonne entrante $(2,-1,0)$, SM $(6,4,5)$. Quel pivot ?`,R`Seul $2>0$ : ratio 3, première ligne. Les deux autres ne comptent pas.`]],
+  td:'linéaire, ex. 4 à 8' },
+{ id:'cas', g:2, icon:'alert', title:'Les cas particuliers à reconnaître', tags:[],
+  phrase:R`Trois signaux dans le tableau : colonne **sans positif**, **zéro** sous une variable hors base, second membre **négatif**.`,
+  b:[
+    {tbl:{txt:1,h:['Signal','Conclusion'],r:[['Colonne entrante sans aucun $a>0$','Problème **non borné** : $+\\infty$'],['À l\'optimum, coefficient 0 sous une variable hors base','**Infinité** d\'optima : on pivote dessus pour avoir l\'autre sommet'],['SM négatif au départ','Origine **non admissible** : deux phases'],['Un SM nul','Sommet dégénéré : on peut pivoter sans bouger']]}},
+    {ex:['Non borné : max 2x₁ + x₂ avec $-x_1+x_2\\le1$, $2x_1-3x_2\\le1$',[R`$x_1$ entre (coefficient 2), $y_2$ sort. La ligne $f$ devient $(0,4,0,-1)$ : $x_2$ veut entrer.`,R`Sa colonne vaut $(-\frac12,-\frac32)$ : aucun positif. Rien ne l'arrête : **non borné**.`]]},
+    {ex:['Infinité d\'optima : max 3x₁ + 6x₂ avec $x_1+2x_2\\le2$, $2x_1+x_2\\le2$',[R`Un pivot donne $(0,1)$, valeur 6, et un **0** sous $x_1$. On pivote sur $x_1$ : $(\frac23,\frac23)$, valeur 6 aussi.`,R`Tout le segment est optimal : $\{t(0,1)+(1-t)(\frac23,\frac23),\ t\in[0,1]\}$. Normal : $3x_1+6x_2=3(x_1+2x_2)$.`]]},
+    {pg:R`En cas d'optima multiples, donner **un** sommet ne suffit pas : écris le segment.`}
+  ],
+  q:[[R`Ligne $f$ finale : $(0,0,-2,0)$, base $\{x_1,x_2\}$, hors base $\{y_1,y_2\}$. Combien d'optima ?`,R`0 sous $y_2$, qui est hors base : une infinité (si le pivot est possible et le sommet non dégénéré).`]],
+  td:'linéaire, ex. 6, 8 et 9' },
+{ id:'ph', g:2, icon:'layers', title:'La méthode des deux phases', tags:[],
+  phrase:R`Si $(0,0)$ ne respecte pas les contraintes, on cherche d'abord **un point de départ** (phase I), puis on optimise (phase II).`,
+  b:[
+    {intu:R`Phase I : trouver une porte d'entrée dans la ville. Phase II : aller à la meilleure adresse.`},
+    {def:['Problème auxiliaire',R`On relâche toutes les contraintes de la même quantité $\delta\ge0$, et on cherche à la rendre nulle : $$\max(-\delta)\quad\text{avec}\quad Ax-\delta e\le b,\ x\ge0,\ \delta\ge0$$`]},
+    {tbl:{txt:1,h:['Fin de phase I','Conclusion'],r:[['$\\delta=0$','On a un sommet admissible : phase II'],['$\\delta>0$','Problème **infaisable**, on s\'arrête']]}},
+    {steps:[['Premier pivot, spécial',R`Entrante : **$\delta$**. Sortante : la ligne du SM **le plus négatif**. Tous les SM deviennent positifs.`],['Simplexe normal',R`Jusqu'à ce que $\delta$ sorte de la base. En cas d'égalité des ratios, fais sortir $\delta$.`],['Passage à la phase II',R`Supprimer la colonne $\delta$. Remettre le **vrai** objectif, exprimé avec les variables **hors base**.`],['Simplexe normal','Jusqu\'à l\'optimum.']]},
+    {h:'Exemple du cours : max x₁ − x₂'},
+    R`avec $-2x_1+x_2\le-2$, $x_1-2x_2\le2$, $x_1+x_2\le5$. Le $-2$ interdit l'origine.`,
+    TT(['x_1','x_2','\\delta','y_1','y_2','y_3',SM],[['f',0,0,-1,0,0,0,0],['y_1',-2,1,-1,1,0,0,-2],['y_2',1,-2,-1,0,1,0,2],['y_3',1,1,-1,0,0,1,5]],[1,3]),
+    R`$\delta$ entre, $y_1$ sort (SM le plus négatif).`,
+    TT(['x_1','x_2','\\delta','y_1','y_2','y_3',SM],[['f',2,-1,0,-1,0,0,2],['\\delta',2,-1,1,-1,0,0,2],['y_2',3,-3,0,-1,1,0,4],['y_3',3,0,0,-1,0,1,7]],[1,1]),
+    R`$x_1$ entre, $\delta$ sort (ratios $1,\frac43,\frac73$) : $\delta=0$, la phase I est finie avec le sommet $(1,0)$.`,
+    {def:['Réécrire l\'objectif : l\'étape où on se trompe',R`On lit la ligne de $x_1$ : $x_1-\frac12x_2-\frac12y_1=1$, donc $x_1=1+\frac12x_2+\frac12y_1$. D'où $$x_1-x_2=1-\tfrac12x_2+\tfrac12y_1$$ La ligne $f$ est $(0,-\frac12,\frac12,0,0)$ et son SM vaut $-1$, l'opposé de la constante.`]},
+    TT(['x_1','x_2','y_1','y_2','y_3',SM],[['f',0,'-1/2','1/2',0,0,-1],['x_1',1,'-1/2','-1/2',0,0,1],['y_2',0,'-3/2','1/2',1,0,1],['y_3',0,'3/2','1/2',0,1,4]],[2,3]),
+    R`Deux pivots plus loin, la ligne $f$ vaut $(0,0,0,-\frac23,-\frac13)$ avec SM $-3$ : optimum $(4,1)$, valeur **3**.`
+  ],
+  q:[[R`Fin de phase I avec $\delta=\frac12$. Que dire ?`,R`Il faut relâcher les contraintes d'au moins $\frac12$ : le domaine est vide, le problème est infaisable.`]],
+  td:'linéaire, ex. 11 et 12' },
+{ id:'du', g:3, icon:'swap', title:'La dualité : le prix des ressources', tags:[],
+  phrase:R`Le primal demande « que produire ? ». Le dual demande « combien vaut une unité de chaque **ressource** ? ». Même valeur optimale.`,
+  b:[
+    {def:['Primal et dual',R`$$(P)\ \max c^\top x,\ Ax\le b,\ x\ge0\qquad\longleftrightarrow\qquad(D)\ \min b^\top u,\ A^\top u\ge c,\ u\ge0$$`]},
+    {tbl:{txt:1,h:['Dans le primal','Dans le dual'],r:[['max','min'],['Une contrainte $i$','Une variable $u_i$'],['Une variable $x_j$','Une contrainte $j$'],['Second membre $b$','Objectif'],['Objectif $c$','Second membre'],['Les lignes de $A$','Les colonnes ($A^\\top$)'],['$\\le$','$\\ge$']]}},
+    {w:'dual'},
+    {ex:['Écrire un dual',[R`$(P)\ \max x_1+2x_2$ avec $-3x_1+2x_2\le2$, $-x_1+2x_2\le4$, $x_1+x_2\le5$.`,R`3 contraintes, donc $u_1,u_2,u_3$. Objectif avec les SM : $\min2u_1+4u_2+5u_3$.`,R`Colonne de $x_1$ : $-3u_1-u_2+u_3\ge1$. Colonne de $x_2$ : $2u_1+2u_2+u_3\ge2$. Et $u\ge0$.`]]},
+    {intu:R`Contrainte duale de A : « la valeur des heures utilisées pour fabriquer A doit couvrir ce que A rapporte ». Sinon, on aurait sous-estimé le prix des ressources.`},
+    {pg:R`Avant d'écrire le dual, mets **toutes** les contraintes en « ≤ » pour un max.`}
+  ],
+  q:[[R`$(P)$ a 2 variables et 5 contraintes. Taille du dual ?`,R`5 variables, 2 contraintes.`]],
+  td:'linéaire, ex. 13 à 15' },
+{ id:'co', g:3, icon:'link', title:'Dualité faible, forte, complémentarité', tags:[],
+  phrase:R`Avec l'optimum du primal, on retrouve celui du dual **sans refaire le simplexe**.`,
+  b:[
+    {def:['Dualité faible',R`Pour $x$ admissible de $(P)$ et $u$ admissible de $(D)$ : $c^\top x\le b^\top u$. En cas d'**égalité**, les deux sont optimaux.`]},
+    {demo:['Dualité faible en une ligne',[R`$c^\top x\le(A^\top u)^\top x$ car $A^\top u\ge c$ et $x\ge0$.`,R`$(A^\top u)^\top x=u^\top(Ax)\le u^\top b$ car $Ax\le b$ et $u\ge0$.`]]},
+    {def:['Dualité forte',R`Si l'un a un optimum, l'autre aussi, et les **valeurs optimales sont égales**.`]},
+    {def:['Complémentarité (écarts complémentaires)',R`À l'optimum : $x_j>0\Rightarrow$ la contrainte duale $j$ est une **égalité**. Et si la contrainte primale $i$ n'est **pas saturée** ($y_i>0$), alors $u_i=0$.`]},
+    {intu:R`« S'il reste de la ressource $i$, son prix est nul. » « Si on produit $j$, son prix couvre exactement ce qu'il rapporte. »`},
+    {h:'Méthode 1 : par complémentarité'},
+    {ex:['Le primal ci-dessus a pour optimum $(2,3)$, valeur 8',[R`$x_1=2\ne0$ : $-3u_1-u_2+u_3=1$. $x_2=3\ne0$ : $2u_1+2u_2+u_3=2$.`,R`Contrainte 1 : $-6+6=0<2$, pas saturée, donc $u_1=0$.`,R`Il reste $-u_2+u_3=1$ et $2u_2+u_3=2$ : $u=(0,\frac13,\frac43)$.`,R`Vérification : $4\cdot\frac13+5\cdot\frac43=8$ ✓.`]]},
+    {h:'Méthode 2 : lire le tableau final'},
+    {def:['Lecture directe',R`$u_i$ est l'**opposé** du coefficient de $y_i$ sur la ligne $f$ du dernier tableau.`]},
+    {pg:R`Vérifie **toujours** $c^\top x^*=b^\top u^*$. Dix secondes, et tu sais si tout est juste.`},
+    {intu:R`Quand le dual sert vraiment : un $\min$ avec des « ≥ » demande deux phases, son dual est un $\max$ avec des « ≤ » qui part de l'origine. C'est l'exercice des mines.`}
+  ],
+  q:[[R`Dernière ligne $f$ : $(0,0,-\frac23,0,-\frac13)$, $b=(4,3,1)$. Dual et valeur ?`,R`$u=(\frac23,0,\frac13)$, valeur $\frac83+\frac13=3$ : la valeur du primal ✓.`]],
+  td:'linéaire, ex. 13 à 15' },
+{ id:'gom', g:4, icon:'filter', title:'Nombres entiers : les coupes de Gomory', tags:[],
+  phrase:R`On résout sans la condition « entier », puis on **coupe** le coin non entier sans perdre une seule solution entière.`,
+  b:[
+    {pg:R`Arrondir ne marche pas : l'arrondi peut sortir du domaine, ou ne pas être le meilleur entier.`},
+    {w:'coupes'},
+    {steps:[['Résoudre le relaxé','Simplexe habituel. Si c\'est entier, fini.'],['Choisir la ligne','Celle dont le SM a la plus grande partie fractionnaire.'],['Écrire la coupe',R`Nouvelle ligne : $-\{a_{jk}\}$ dans chaque colonne, $-\{b_j\}$ au SM, $+1$ dans la nouvelle colonne $\gamma$.`],['Pivoter (simplexe dual)',R`Sortante : $\gamma$ (SM négatif). Entrante : le plus petit $\frac{\text{coef. de }f}{\text{coef. de la ligne}}$ parmi les coefficients **négatifs** de la ligne.`],['Recommencer','Jusqu\'à une solution entière.']]},
+    {def:['Partie fractionnaire',R`$\{a\}=a-\lfloor a\rfloor\in[0,1[$. Ainsi $\{\frac72\}=\frac12$, et $\{-\frac13\}=-\frac13-(-1)=\frac23$.`]},
+    {h:'Exemple du cours : max 7x₁ + 9x₂'},
+    R`avec $-x_1+3x_2\le6$, $7x_1+x_2\le35$, entiers. Relaxé optimal :`,
+    TT(['x_1','x_2','y_1','y_2',SM],[['f',0,0,'-28/11','-15/11',-63],['x_2',0,1,'7/22','1/22','7/2'],['x_1',1,0,'-1/22','3/22','9/2']]),
+    R`Les deux parties fractionnaires valent $\frac12$. On coupe sur $x_2$ :`,
+    TT(['x_1','x_2','y_1','y_2','\\gamma_1',SM],[['f',0,0,'-28/11','-15/11',0,-63],['x_2',0,1,'7/22','1/22',0,'7/2'],['x_1',1,0,'-1/22','3/22',0,'9/2'],['\\gamma_1',0,0,'-7/22','-1/22',1,'-1/2']],[3,3]),
+    R`Ratios : $\frac{-28/11}{-7/22}=8$ et $\frac{-15/11}{-1/22}=30$. $y_1$ entre.`,
+    TT(['x_1','x_2','y_1','y_2','\\gamma_1',SM],[['f',0,0,0,-1,-8,-59],['x_2',0,1,0,0,1,3],['x_1',1,0,0,'1/7','-1/7','32/7'],['y_1',0,0,1,'1/7','-22/7','11/7']]),
+    R`$x_1=\frac{32}7$ n'est pas entier. On coupe sur cette ligne : $(0,0,0,-\frac17,-\frac67)$, SM $-\frac47$. Ratios : 7 et $\frac{28}3$, $y_2$ entre. On trouve $(4,3)$, valeur **55**.`,
+    {pg:R`Dans la coupe sur $x_1$, le coefficient $-\frac17$ de $\gamma_1$ donne $\{-\frac17\}=\frac67$, donc $-\frac67$. C'est **le** piège du calcul.`}
+  ],
+  q:[[R`Ligne $x_1$ : $(1,0,\frac25,-\frac35)$, SM $\frac{13}5$. Écris la coupe.`,R`$(0,0,-\frac25,-\frac25)$, SM $-\frac35$. En effet $\{-\frac35\}=\frac25$ et $\{\frac{13}5\}=\frac35$.`]],
+  td:'linéaire, ex. 16, 17, 19 et 20' },
+{ id:'bb', g:4, icon:'tree', title:'Séparation et évaluation (branch and bound)', tags:[],
+  phrase:R`On coupe le problème en deux (« $x_1\le1$ ou $x_1\ge2$ ») et on abandonne les branches qui ne peuvent plus gagner.`,
+  b:[
+    {def:['Séparer',R`$\bar x_i$ non entier : on crée $(P^-)$ avec $x_i\le\lfloor\bar x_i\rfloor$ et $(P^+)$ avec $x_i\ge\lfloor\bar x_i\rfloor+1$. Aucune solution entière n'est perdue.`]},
+    {note:R`La diapo 36 écrit $x\ge\lceil\bar x_i\rceil+1$ pour $(P^+)$. Avec $\bar x_1=\frac32$ ça donnerait $x_1\ge3$ et on oublierait $x_1=2$. La bonne formule est $\lfloor\bar x_i\rfloor+1$, celle qu'utilise d'ailleurs l'exemple de la diapo suivante.`},
+    {def:['Évaluer et élaguer',R`La valeur du relaxé est un **majorant** de toute la branche. On coupe la branche si : elle est infaisable, sa solution est entière, ou son majorant est $\le$ au meilleur entier déjà trouvé.`]},
+    {ex:['Exemple du cours : max 3x₁ + 5x₂ avec $x_1+2x_2\\le3$, $6x_1+8x_2\\le15$',[R`Relaxé : $(\frac32,\frac34)$, valeur $8{,}25$. On sépare sur $x_1$, le plus loin d'un entier.`,R`$x_1\le1$ : $(1,1)$, valeur **8**, entier. C'est notre record.`,R`$x_1\ge2$ : $(2,\frac38)$, valeur $7{,}875<8$. Inutile de continuer : élaguée.`,R`Optimum entier : $(1,1)$, valeur 8.`]]},
+    {steps:[['Résoudre le relaxé','Graphiquement ou par simplexe.'],['Choisir la variable',R`Celle dont la partie fractionnaire est la plus proche de $\frac12$.`],['Deux branches','Résoudre chaque relaxé.'],['Élaguer','Comparer au meilleur entier connu.'],['Dessiner l\'arbre','Une bulle par problème : solution et valeur. C\'est attendu sur la copie.']]},
+    {intu:R`Astuce : si les coefficients de l'objectif sont entiers, la valeur d'une solution entière l'est aussi. Un majorant de $8{,}25$ veut donc dire « au mieux 8 » : dès qu'on tient 8, tout est fini.`}
+  ],
+  q:[[R`Record entier : 20. Une branche a un relaxé de valeur 19,9 non entier. Que faire ?`,R`Élaguer : aucun entier de cette branche ne dépassera 19,9.`]],
+  td:'linéaire, ex. 18' }
+];

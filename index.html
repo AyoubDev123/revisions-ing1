@@ -33,10 +33,15 @@
 <div id="qbody"></div>
 </div>
 <div id="view" hidden>
-<div class="bar"><button data-go="accueil">← Matières</button><b id="nm"></b><span class="sp"></span><button id="tc">Cours</button><button id="tx">Exercices</button></div>
+<div class="bar"><button data-go="accueil">← Matières</button><b id="nm"></b><span class="sp"></span><button id="tc">Cours</button><button id="tx">Exercices</button><button id="tf">Fiche</button></div>
+</div>
+<div id="fiche" hidden>
+<div class="bar"><button data-go="accueil">← Matières</button><b id="fnm"></b><span class="sp"></span><button id="fc">Cours</button><button id="fx">Exercices</button><button aria-pressed="true" aria-current="page">Fiche</button></div>
+<div id="fbody"></div>
 </div>
 <div id="maj" role="status" hidden><span>Une nouvelle version est prête.</span><button id="majb">Mettre à jour</button></div>
 <script src="donnees.js"></script>
+<script src="fiches.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
